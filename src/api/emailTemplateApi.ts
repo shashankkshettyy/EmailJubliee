@@ -1,4 +1,3 @@
-// src/api/emailTemplateApi.ts
 import axios from "axios";
 import type {
   CreateEmailTemplateDto,
@@ -22,3 +21,14 @@ export const updateTemplate = (id: number, data: UpdateEmailTemplateDto) =>
 
 export const deleteTemplate = (id: number) =>
   axios.delete(`${BASE_URL}/${id}`);
+
+export const uploadBackgroundImage = (id: number, file: File) => {
+  const formData = new FormData();
+  formData.append("file", file);
+  return axios.post<{ url: string }>(`${BASE_URL}/${id}/background`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+};
+
+export const getBackgroundImageUrl = (id: number) =>
+  `${BASE_URL}/${id}/background`;

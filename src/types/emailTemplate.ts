@@ -1,5 +1,3 @@
-// src/types/emailTemplate.ts
-
 export interface RewardOptionDto {
   id: number;
   label: string;
@@ -13,6 +11,7 @@ export interface EmailTemplateDto {
   subject: string;
   body: string;
   isActive: boolean;
+  hasBackground: boolean;   
   createdAt: string;
   updatedAt?: string;
   rewardOptions: RewardOptionDto[];
@@ -38,4 +37,11 @@ export interface UpdateEmailTemplateDto {
   body: string;
   isActive: boolean;
   rewardOptions: CreateRewardOptionDto[];
+}
+
+export interface EmployeePreviewData {
+  name: string;
+  years: number;
+  department: string;
+  companyName: string;
 }
